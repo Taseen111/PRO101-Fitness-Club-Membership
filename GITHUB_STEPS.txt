@@ -1,0 +1,21 @@
+GitHub repository: https://github.com/Taseen111/PRO101-Fitness-Club-Membership
+
+The source files have been committed to the remote GitHub repository. To demonstrate local Git commands:
+1. Open PowerShell in the folder where you want the project.
+2. Run:
+   git clone https://github.com/Taseen111/PRO101-Fitness-Club-Membership.git
+   cd PRO101-Fitness-Club-Membership
+   git log --oneline
+   git pull origin main
+3. Capture a screenshot showing the commands and successful output.
+
+To demonstrate a local commit and push:
+1. Add a short line to README.md.
+2. Run:
+   git add README.md
+   git commit -m "Document local Git workflow verification"
+   git push origin main
+3. Capture the successful push output.
+4. Run git pull origin main again and capture its output.
+
+Only report push or pull as completed after the commands succeed on your computer.
