@@ -1,0 +1,6 @@
+Automated fee calculation test harness is included. Compile with:
+javac FitnessClubApp.java FitnessClubAppTest.java
+Run tests with:
+java -Djava.awt.headless=true FitnessClubAppTest
+Expected outcome: 6 passed, 0 failed.
+GUI validation still requires manual testing and screenshots on the student's computer.
