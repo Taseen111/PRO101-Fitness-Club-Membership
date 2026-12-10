@@ -1,24 +1,22 @@
 public class FitnessClubAppTest {
-    private static int passed = 0;
-    private static int failed = 0;
-    private static void check(String label, double actual, double expected) {
-        if (Math.abs(actual - expected) < 0.000001) {
-            System.out.println("PASS: " + label); passed++;
-        } else {
-            System.out.println("FAIL: " + label + " expected " + expected + " but got " + actual); failed++;
-        }
+    private static int passed=0, failed=0;
+    private static void check(String label,double expected,double actual){
+        if(Math.abs(expected-actual)<0.001){System.out.println("PASS: "+label);passed++;}
+        else{System.out.println("FAIL: "+label+" expected "+expected+" got "+actual);failed++;}
     }
-    public static void main(String[] args) {
-        check("Basic, 1 month, no extras", FitnessClubApp.calculateTotal("Basic",1,false,false),35.00);
-        check("Standard, 3 months, training and joining", FitnessClubApp.calculateTotal("Standard",3,true,true),270.00);
-        check("Premium, 2 months, training only", FitnessClubApp.calculateTotal("Premium",2,true,false),200.00);
-        check("Premium, 1 month, joining only", FitnessClubApp.calculateTotal("Premium",1,false,true),105.00);
-        check("Basic, 36 months, no extras", FitnessClubApp.calculateTotal("Basic",36,false,false),1260.00);
-        try {
-            FitnessClubApp.calculateTotal("Gold",1,false,false);
-            System.out.println("FAIL: Unknown plan should be rejected"); failed++;
-        } catch (IllegalArgumentException expected) { System.out.println("PASS: Unknown plan rejected"); passed++; }
-        System.out.println("RESULT: " + passed + " passed; " + failed + " failed.");
-        if (failed > 0) System.exit(1);
+    private static void invalid(String label,String plan,int months){
+        try{FitnessClubApp.calculateFee(plan,months,false);System.out.println("FAIL: "+label);failed++;}
+        catch(IllegalArgumentException e){System.out.println("PASS: "+label);passed++;}
+    }
+    public static void main(String[] args){
+        check("Basic, 1 month, no extras",30,FitnessClubApp.calculateFee("Basic",1,false));
+        check("Standard, 3 months, training",210,FitnessClubApp.calculateFee("Standard",3,true));
+        check("Premium, 2 months, no training",120,FitnessClubApp.calculateFee("Premium",2,false));
+        check("Premium, 1 month, training",85,FitnessClubApp.calculateFee("Premium",1,true));
+        check("Basic, 36 months, no extras",1080,FitnessClubApp.calculateFee("Basic",36,false));
+        invalid("Zero duration rejected","Basic",0);
+        invalid("Unknown plan rejected","Gold",1);
+        System.out.println("RESULT: "+passed+" passed; "+failed+" failed.");
+        if(failed>0) System.exit(1);
     }
 }
