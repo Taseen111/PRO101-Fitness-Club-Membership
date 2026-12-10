@@ -1,27 +1,35 @@
-# PRO101 Assessment 3 — Fitness Club Membership Management System
-
-Java Swing desktop application for member registration, validation, membership fee calculation and record management.
+# PRO101 – Fitness Club Membership Management System
 
 ## Files
-- `FitnessClubApp.java` — main Java Swing application.
-- `FitnessClubAppTest.java` — automated fee-calculation tests.
-- `PRO101_Assessment_3_Report.docx` — assessment report.
+- `FitnessClubApp.java` – Java Swing GUI application.
+- `FitnessClubAppTest.java` – automated fee-calculation tests.
+- `PRO101_Assessment_1_Word.docx` – assessment report template and evidence checklist (complete the placeholders before submission).
 
-## Compile and run
-```bash
+## Fee assumptions — confirm with your lecturer
+The supplied brief did not specify monthly plan prices. This version uses demonstration rates:
+- Basic: $30/month
+- Standard: $45/month
+- Premium: $60/month
+- Optional personal training: +$25/month
+
+These are assumptions, not confirmed official club prices. The joining-fee option is not included in this version. Member records are stored in memory and are cleared when the application closes.
+
+## Compile and run (PowerShell)
+```powershell
 javac FitnessClubApp.java FitnessClubAppTest.java
 java FitnessClubApp
 ```
 
 ## Run automated tests
-```bash
-java -Djava.awt.headless=true FitnessClubAppTest
+```powershell
+java FitnessClubAppTest
 ```
 
-## Demonstration assumptions
-- Basic: $35/month; Standard: $55/month; Premium: $75/month.
-- Optional personal training: $25/month.
-- Optional one-off joining fee: $30.
-- Age range: 16–100; membership duration: 1–36 months.
+The test class checks plan calculations, personal-training charges, the 36-month upper boundary, zero duration rejection and an unknown plan.
 
-These prices and validation limits are illustrative assumptions, not official fitness-club pricing. Member records are held in memory and are not persisted after the application closes.
+## Assessment evidence to complete
+1. Add screenshots of the running GUI and actual test output to your report.
+2. Add screenshots of the GitHub repository and commit history.
+3. Insert your real repository URL in the report.
+4. Complete the reflection using your own genuine development experience.
+5. Confirm the membership rates and any other assumptions with your lecturer before submission.
